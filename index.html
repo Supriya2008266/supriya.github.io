@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh-Keep · Solar-Powered Hybrid Cart</title>
+<meta name="description" content="Fresh-Keep — solar-powered hybrid cart intelligence platform for street vendors.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= LOGIN ================= -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-panel">
+      <div class="login-brand"><span class="sun-dot"></span><span>Fresh-Keep</span></div>
+      <h1>Keep produce fresh, run on sunlight.</h1>
+      <p class="tagline">Sign in to your Fresh-Keep hybrid cart dashboard to monitor solar power, cooling, and produce freshness in real time.</p>
+
+      <form id="login-form" class="login-form">
+        <div class="field">
+          <label for="login-id">Vendor ID or username</label>
+          <input id="login-id" type="text" placeholder="e.g. FK-014" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="login-pw">Password</label>
+          <input id="login-pw" type="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+
+      <div class="login-divider">OR</div>
+      <button id="demo-login" type="button" class="btn btn-ghost btn-block">Continue with demo vendor</button>
+
+      <p class="login-foot">This is a demo build — any credentials will sign you in. Connect your own backend for real vendor authentication.</p>
+    </div>
+
+    <div class="login-visual">
+      <svg viewBox="0 0 500 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="380" cy="80" r="34" fill="#F2A93C"/>
+        <g stroke="#F2A93C" stroke-width="4" stroke-linecap="round">
+          <line x1="380" y1="20" x2="380" y2="4"/>
+          <line x1="380" y1="140" x2="380" y2="156"/>
+          <line x1="320" y1="80" x2="304" y2="80"/>
+          <line x1="326" y1="26" x2="315" y2="15"/>
+          <line x1="434" y1="26" x2="445" y2="15"/>
+        </g>
+        <polygon points="120,150 400,150 350,190 90,190" fill="#164A2C" stroke="#3E8B5C" stroke-width="2"/>
+        <polygon points="120,150 400,150 400,158 120,158" fill="#0F3A22"/>
+        <line x1="180" y1="150" x2="140" y2="190" stroke="#3E8B5C"/>
+        <line x1="260" y1="150" x2="220" y2="190" stroke="#3E8B5C"/>
+        <line x1="340" y1="150" x2="300" y2="190" stroke="#3E8B5C"/>
+        <rect x="150" y="192" width="20" height="70" fill="#2E8F4F"/>
+        <rect x="330" y="192" width="20" height="70" fill="#2E8F4F"/>
+        <rect x="120" y="262" width="260" height="70" rx="6" fill="#3EA35C"/>
+        <rect x="120" y="262" width="130" height="70" rx="6" fill="#F5FBF2"/>
+        <text x="140" y="292" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#164A2C">FRESH</text>
+        <text x="140" y="310" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600" fill="#164A2C">KEEP</text>
+        <circle cx="170" cy="360" r="26" fill="#1A2B1F" stroke="#0C1710" stroke-width="6"/>
+        <circle cx="330" cy="360" r="18" fill="#1A2B1F" stroke="#0C1710" stroke-width="6"/>
+        <ellipse cx="240" cy="220" rx="95" ry="18" fill="#F5A623"/>
+        <ellipse cx="200" cy="215" rx="14" ry="20" fill="#D6473C"/>
+        <ellipse cx="230" cy="212" rx="14" ry="22" fill="#E5484D"/>
+        <ellipse cx="262" cy="214" rx="15" ry="20" fill="#2E9E4F"/>
+        <ellipse cx="292" cy="217" rx="13" ry="18" fill="#F2A93C"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= APP SHELL ================= -->
+  <div id="dashboard-shell" class="shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside class="sidebar">
+      <div class="brand-mini"><span class="sun-dot"></span>Fresh-Keep</div>
+      <nav>
+        <button class="nav-item active" data-target="home"><span class="dot"></span>Home</button>
+        <button class="nav-item" data-target="dashboard"><span class="dot"></span>Live Dashboard</button>
+        <button class="nav-item" data-target="analytics"><span class="dot"></span>AI Analytics</button>
+        <button class="nav-item" data-target="monitoring"><span class="dot"></span>Cart Monitoring</button>
+        <button class="nav-item" data-target="alerts"><span class="dot"></span>Alerts</button>
+        <button class="nav-item" data-target="sustainability"><span class="dot"></span>Sustainability</button>
+        <button class="nav-item" data-target="reports"><span class="dot"></span>Reports</button>
+        <button class="nav-item" data-target="profile"><span class="dot"></span>Vendor Profile</button>
+        <button class="nav-item" data-target="settings"><span class="dot"></span>Settings</button>
+        <button class="nav-item" data-target="support"><span class="dot"></span>Contact &amp; Support</button>
+      </nav>
+      <button id="logout-btn" class="logout-btn">Log out</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-btn" class="menu-btn" aria-label="Open menu">☰</button>
+          <div>
+            <span class="eyebrow" data-vendor-name>Vendor Demo</span>
+            <h2 id="section-title">Home</h2>
+          </div>
+        </div>
+        <div class="status-pill"><span class="pulse"></span>Cart FK-014 · Online</div>
+      </header>
+
+      <!-- ========== HOME ========== -->
+      <section id="home" class="view active">
+        <div class="hero">
+          <div>
+            <span class="eyebrow">Project overview</span>
+            <h1>Solar-powered "Fresh-Keep" hybrid cart for street vendors</h1>
+            <p>Fresh-Keep pairs a fold-out solar canopy with a battery-backed cooling unit, so vendors can keep fruit and vegetables fresh through a full day of trading without relying on grid power or ice.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="n">340 W</div><div class="l">Peak solar output</div></div>
+            <div class="hero-stat"><div class="n">6–8 hrs</div><div class="l">Battery cooling backup</div></div>
+            <div class="hero-stat"><div class="n">0</div><div class="l">Grid electricity used</div></div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>Problem statement</h3>
+          <p class="sub">Street vendors selling fruit and vegetables lose income daily because produce spoils in the heat, ice is expensive and inconsistent, and most carts have no access to electricity for cooling or lighting.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>Solution overview</h3>
+          <p class="sub">A hybrid cart with a rooftop solar panel, battery storage, and a low-power cooling compartment keeps produce fresh throughout the day, while a connected dashboard gives vendors and support teams real-time visibility into freshness, power, and cart health.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>Key features</h3>
+          <div class="feature-grid">
+            <div class="feature-card"><div class="ico">☀️</div><h4>Solar canopy</h4><p>Fold-out panel charges the battery and shades produce during trading hours.</p></div>
+            <div class="feature-card"><div class="ico">❄️</div><h4>Hybrid cooling</h4><p>Low-power compartment holds a steady temperature for leafy greens and fruit.</p></div>
+            <div class="feature-card"><div class="ico">🔋</div><h4>Energy storage</h4><p>Battery bank stores surplus solar power for evening trading and cloudy days.</p></div>
+            <div class="feature-card"><div class="ico">📈</div><h4>Live monitoring</h4><p>Temperature, humidity, and freshness are tracked continuously from the dashboard.</p></div>
+            <div class="feature-card"><div class="ico">🤖</div><h4>AI freshness prediction</h4><p>Estimates remaining shelf life per item so vendors can prioritise sales.</p></div>
+            <div class="feature-card"><div class="ico">🔔</div><h4>Smart alerts</h4><p>SMS, email, and WhatsApp notifications for temperature, battery, and maintenance events.</p></div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>Working principle</h3>
+          <div class="card">
+            <div class="steps">
+              <div class="step"><div class="idx">1</div><div><h4>Solar capture</h4><p>The rooftop panel converts sunlight into DC power throughout the trading day.</p></div></div>
+              <div class="step"><div class="idx">2</div><div><h4>Charge & store</h4><p>A charge controller routes power to the battery bank, prioritising cooling loads.</p></div></div>
+              <div class="step"><div class="idx">3</div><div><h4>Active cooling</h4><p>The cooling unit maintains a target temperature range for stored produce.</p></div></div>
+              <div class="step"><div class="idx">4</div><div><h4>Sense & report</h4><p>Temperature, humidity, and battery sensors stream data to the dashboard.</p></div></div>
+              <div class="step"><div class="idx">5</div><div><h4>Predict & alert</h4><p>AI models estimate freshness and shelf life, and raise alerts before problems occur.</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>Demo video</h3>
+          <div class="video-frame">
+            <div class="play">▶</div>
+            <p>Cart walkthrough video coming soon</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== LIVE DASHBOARD ========== -->
+      <section id="dashboard" class="view">
+        <p class="sub">Live readings from cart FK-014, refreshing every few seconds.</p>
+        <div class="grid grid-4">
+          <div class="card metric-card">
+            <div id="gauge-solar" class="gauge-wrap" data-percent="70" data-color="#F2A93C"></div>
+            <div class="metric-body"><div class="metric-label">Solar power generation</div><div id="kpi-solar" class="metric-figure">— W</div><div class="metric-note">Real-time output</div></div>
+          </div>
+          <div class="card metric-card">
+            <div id="gauge-battery" class="gauge-wrap" data-percent="80" data-color="#1C6B3C"></div>
+            <div class="metric-body"><div class="metric-label">Battery charge level</div><div id="kpi-battery-fig" class="metric-figure">—%</div><div class="metric-note">Usable capacity</div></div>
+          </div>
+          <div class="card metric-card">
+            <div id="gauge-cooling" class="gauge-wrap" data-percent="88" data-color="#2E8FBF"></div>
+            <div class="metric-body"><div class="metric-label">Cooling system status</div><div id="kpi-cooling-fig" class="metric-figure">—%</div><div class="metric-note">Efficiency score</div></div>
+          </div>
+          <div class="card metric-card">
+            <div id="gauge-freshness" class="gauge-wrap" data-percent="90" data-color="#2E9E4F"></div>
+            <div class="metric-body"><div class="metric-label">Freshness index</div><div id="kpi-freshness-fig" class="metric-figure">—%</div><div class="metric-note">Overall produce quality</div></div>
+          </div>
+        </div>
+
+        <div class="grid grid-3" style="margin-top:16px;">
+          <div class="card">
+            <div class="card-title">Cart temperature</div>
+            <div id="kpi-temp" class="metric-figure" style="font-size:1.7rem;">— °C</div>
+            <p class="metric-note">Target range: 3–8 °C</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Humidity level</div>
+            <div id="kpi-humidity" class="metric-figure" style="font-size:1.7rem;">—%</div>
+            <p class="metric-note">Target range: 55–75%</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Energy saved today</div>
+            <div id="kpi-energy" class="metric-figure" style="font-size:1.7rem;">— kWh</div>
+            <p class="metric-note">Vs. grid / generator baseline</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== AI ANALYTICS ========== -->
+      <section id="analytics" class="view">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">Freshness prediction &amp; remaining shelf life</div>
+            <table>
+              <thead><tr><th>Item</th><th>Freshness</th><th>Shelf life</th></tr></thead>
+              <tbody>
+                <tr><td>Tomatoes</td><td><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div></td><td>3 days</td></tr>
+                <tr><td>Bananas</td><td><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div></td><td>4 days</td></tr>
+                <tr><td>Carrots</td><td><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></td><td>7 days</td></tr>
+                <tr><td>Leafy greens</td><td><div class="bar-track"><div class="bar-fill" style="width:81%; background:#E3A72E"></div></div></td><td>2 days</td></tr>
+                <tr><td>Pineapple</td><td><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></td><td>5 days</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-title">AI recommendations to reduce food waste</div>
+            <ul style="margin:0; padding-left:18px; font-size:.88rem; color:var(--color-ink-soft); line-height:2;">
+              <li>Discount leafy greens today — freshness has dropped 8% since morning.</li>
+              <li>Move tomatoes to the top shelf; airflow there is 2°C cooler.</li>
+              <li>Restock bananas within 2 days to match current sell-through rate.</li>
+              <li>Reduce cooling setpoint by 1°C overnight to save battery without risking freshness.</li>
+            </ul>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-title">Solar energy prediction (7-day)</div>
+            <canvas id="chart-solar-prediction"></canvas>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-title">Battery backup prediction (7-day)</div>
+            <canvas id="chart-battery-backup"></canvas>
+          </div>
+
+          <div class="card metric-card">
+            <div class="gauge-wrap" data-percent="91" data-color="#2E8FBF"></div>
+            <div class="metric-body"><div class="metric-label">Cooling efficiency score</div><div class="metric-figure">91%</div><div class="metric-note">Based on last 24 hours</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CART MONITORING ========== -->
+      <section id="monitoring" class="view">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">Smart cart status</div>
+            <div class="status-list">
+              <div class="status-row"><span class="label">Smart cart status</span><span class="status-badge ok"><span class="dot"></span>Normal</span></div>
+              <div class="status-row"><span class="label">Solar panel health</span><span class="status-badge ok"><span class="dot"></span>Normal</span></div>
+              <div class="status-row"><span class="label">Battery health</span><span class="status-badge ok"><span class="dot"></span>Normal</span></div>
+              <div class="status-row"><span class="label">Cooling unit status</span><span class="status-badge warn"><span class="dot"></span>Warning</span></div>
+              <div class="status-row"><span class="label">Temperature sensor</span><span class="status-badge ok"><span class="dot"></span>Normal</span></div>
+              <div class="status-row"><span class="label">Humidity sensor</span><span class="status-badge ok"><span class="dot"></span>Normal</span></div>
+              <div class="status-row"><span class="label">GPS location</span><span class="status-badge ok"><span class="dot"></span>11.0168° N, 76.9558° E</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Status colors</div>
+            <div class="legend" style="flex-direction:column; gap:14px;">
+              <span><span class="dot" style="background:var(--color-success)"></span>Green — Normal, no action needed</span>
+              <span><span class="dot" style="background:var(--color-warning)"></span>Yellow — Warning, keep an eye on it</span>
+              <span><span class="dot" style="background:var(--color-danger)"></span>Red — Critical, needs immediate attention</span>
+            </div>
+            <p class="sub" style="margin-top:16px;">The cooling unit is currently in warning state — see Alerts for details and recommended action.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ALERTS ========== -->
+      <section id="alerts" class="view">
+        <div class="grid grid-2">
+          <div>
+            <div class="alert-item warn">
+              <div class="alert-icon">⚠️</div>
+              <div><div class="alert-title">Cooling system running above target</div><div class="alert-meta">10 min ago · Cart FK-014</div><div class="alert-desc">Cooling unit is drawing more power than usual to hold temperature. Check the door seal.</div></div>
+            </div>
+            <div class="alert-item ok">
+              <div class="alert-icon">🔋</div>
+              <div><div class="alert-title">Battery fully charged</div><div class="alert-meta">1 hr ago · Cart FK-014</div><div class="alert-desc">Battery reached 96% charge under good sunlight conditions.</div></div>
+            </div>
+            <div class="alert-item bad">
+              <div class="alert-icon">🍃</div>
+              <div><div class="alert-title">Leafy greens near expiry</div><div class="alert-meta">2 hrs ago · Cart FK-014</div><div class="alert-desc">Freshness index for leafy greens has dropped below 82%. Consider discounting today.</div></div>
+            </div>
+            <div class="alert-item warn">
+              <div class="alert-icon">🛠️</div>
+              <div><div class="alert-title">Maintenance due</div><div class="alert-meta">Yesterday · Cart FK-014</div><div class="alert-desc">Scheduled panel cleaning and battery inspection due within 3 days.</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Alert types &amp; notification channels</div>
+            <div class="status-list" style="margin-bottom:14px;">
+              <div class="status-row"><span class="label">High cart temperature</span><span class="status-badge warn"><span class="dot"></span>Active</span></div>
+              <div class="status-row"><span class="label">Low battery</span><span class="status-badge ok"><span class="dot"></span>Clear</span></div>
+              <div class="status-row"><span class="label">Low solar charging</span><span class="status-badge ok"><span class="dot"></span>Clear</span></div>
+              <div class="status-row"><span class="label">Produce near expiry</span><span class="status-badge bad"><span class="dot"></span>Critical</span></div>
+              <div class="status-row"><span class="label">Cooling system failure</span><span class="status-badge ok"><span class="dot"></span>Clear</span></div>
+              <div class="status-row"><span class="label">Maintenance due</span><span class="status-badge warn"><span class="dot"></span>Active</span></div>
+            </div>
+            <div class="card-title">Send alerts via</div>
+            <div class="toggle-row"><span>SMS</span><label class="switch"><input type="checkbox" checked><span class="track"></span></label></div>
+            <div class="toggle-row"><span>Email</span><label class="switch"><input type="checkbox" checked><span class="track"></span></label></div>
+            <div class="toggle-row"><span>WhatsApp</span><label class="switch"><input type="checkbox"><span class="track"></span></label></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SUSTAINABILITY ========== -->
+      <section id="sustainability" class="view">
+        <div class="grid grid-4">
+          <div class="card"><div class="card-title">Solar energy generated</div><div class="metric-figure" style="font-size:1.5rem;">18.4 kWh</div><p class="metric-note">This week</p></div>
+          <div class="card"><div class="card-title">Electricity saved</div><div class="metric-figure" style="font-size:1.5rem;">₹ 1,470</div><p class="metric-note">This month</p></div>
+          <div class="card"><div class="card-title">Carbon emissions reduced</div><div class="metric-figure" style="font-size:1.5rem;">62 kg CO₂</div><p class="metric-note">This month</p></div>
+          <div class="card"><div class="card-title">Food waste prevented</div><div class="metric-figure" style="font-size:1.5rem;">14.6 kg</div><p class="metric-note">This month</p></div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:16px;">
+          <div class="card chart-card">
+            <div class="card-title">Sustainability trend</div>
+            <canvas id="chart-sustainability"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-title">Green sustainability score</div>
+            <div class="metric-card">
+              <div class="gauge-wrap" data-percent="86" data-color="#2E9E4F"></div>
+              <div class="metric-body"><div class="metric-figure">86 / 100</div><div class="metric-note">Estimated trees saved this year: 4</div></div>
+            </div>
+            <div class="card-title" style="margin-top:18px;">SDGs supported</div>
+            <div class="sdg-badges">
+              <span class="sdg-badge" style="background:#FDB713;">SDG 7 — Affordable & Clean Energy</span>
+              <span class="sdg-badge" style="background:#BF8B2E;">SDG 12 — Responsible Consumption</span>
+              <span class="sdg-badge" style="background:#3F7E44;">SDG 13 — Climate Action</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== REPORTS ========== -->
+      <section id="reports" class="view">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">Daily freshness report</div>
+            <p class="sub">Freshness and shelf-life estimate for every item on the cart today.</p>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-ghost btn-sm" data-print-report>Download PDF</button>
+              <button class="btn btn-primary btn-sm" data-export-csv="freshness">Export Excel (CSV)</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Daily energy report</div>
+            <p class="sub">Solar generation and energy saved, hour by hour.</p>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-ghost btn-sm" data-print-report>Download PDF</button>
+              <button class="btn btn-primary btn-sm" data-export-csv="energy">Export Excel (CSV)</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Weekly performance report</div>
+            <p class="sub">Freshness, battery, and cooling performance vs. last week.</p>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-ghost btn-sm" data-print-report>Download PDF</button>
+              <button class="btn btn-primary btn-sm" data-export-csv="weekly">Export Excel (CSV)</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Monthly solar savings report</div>
+            <p class="sub">Estimated cost savings from solar power by month.</p>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-ghost btn-sm" data-print-report>Download PDF</button>
+              <button class="btn btn-primary btn-sm" data-export-csv="solar_savings">Export Excel (CSV)</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Battery performance report</div>
+            <p class="sub">Charge cycles and battery health over time.</p>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-ghost btn-sm" data-print-report>Download PDF</button>
+              <button class="btn btn-primary btn-sm" data-export-csv="battery">Export Excel (CSV)</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Product spoilage report</div>
+            <p class="sub">Items lost to spoilage and the likely cause.</p>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-ghost btn-sm" data-print-report>Download PDF</button>
+              <button class="btn btn-primary btn-sm" data-export-csv="spoilage">Export Excel (CSV)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card" style="margin-top:16px;">
+          <div class="card-title">Weekly performance overview</div>
+          <canvas id="chart-weekly-performance"></canvas>
+        </div>
+      </section>
+
+      <!-- ========== VENDOR PROFILE ========== -->
+      <section id="profile" class="view">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">Vendor information</div>
+            <div class="status-list">
+              <div class="status-row"><span class="label">Name</span><span data-vendor-name>Vendor Demo</span></div>
+              <div class="status-row"><span class="label">Vendor ID</span><span>FK-014</span></div>
+              <div class="status-row"><span class="label">Phone</span><span>+91 90000 00000</span></div>
+              <div class="status-row"><span class="label">Trading zone</span><span>Coimbatore, Race Course area</span></div>
+              <div class="status-row"><span class="label">Joined</span><span>Feb 2026</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Cart details</div>
+            <div class="status-list">
+              <div class="status-row"><span class="label">Cart model</span><span>Fresh-Keep Hybrid v2</span></div>
+              <div class="status-row"><span class="label">Solar panel</span><span>340 W monocrystalline</span></div>
+              <div class="status-row"><span class="label">Battery</span><span>60 Ah LiFePO₄</span></div>
+              <div class="status-row"><span class="label">Cooling capacity</span><span>120 L compartment</span></div>
+              <div class="status-row"><span class="label">Commissioned</span><span>12 Mar 2026</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Daily sales summary</div>
+            <div class="status-list">
+              <div class="status-row"><span class="label">Items sold today</span><span>142</span></div>
+              <div class="status-row"><span class="label">Revenue today</span><span>₹ 3,860</span></div>
+              <div class="status-row"><span class="label">Best seller</span><span>Bananas</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Service history</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Service</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>28 Jun 2026</td><td>Panel cleaning</td><td>Routine</td></tr>
+                  <tr><td>02 May 2026</td><td>Battery check</td><td>Health 96%</td></tr>
+                  <tr><td>14 Mar 2026</td><td>Cooling seal replaced</td><td>Under warranty</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <div class="card-title">Product inventory</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>Stock (kg)</th><th>Freshness</th></tr></thead>
+              <tbody>
+                <tr><td>Tomatoes</td><td>18</td><td>92%</td></tr>
+                <tr><td>Bananas</td><td>24</td><td>88%</td></tr>
+                <tr><td>Carrots</td><td>15</td><td>95%</td></tr>
+                <tr><td>Leafy greens</td><td>9</td><td>81%</td></tr>
+                <tr><td>Pineapple</td><td>12</td><td>90%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SETTINGS ========== -->
+      <section id="settings" class="view">
+        <form id="settings-form" class="grid grid-2">
+          <div class="card">
+            <div class="card-title">Temperature threshold</div>
+            <input id="temp-threshold" type="range" min="0" max="12" value="8" style="width:100%;">
+            <p class="sub">Alert when cart temperature exceeds <strong id="temp-threshold-value">8 °C</strong>.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Alert settings</div>
+            <div class="toggle-row"><span>High temperature alerts</span><label class="switch"><input type="checkbox" checked><span class="track"></span></label></div>
+            <div class="toggle-row"><span>Low battery alerts</span><label class="switch"><input type="checkbox" checked><span class="track"></span></label></div>
+            <div class="toggle-row"><span>Produce expiry alerts</span><label class="switch"><input type="checkbox" checked><span class="track"></span></label></div>
+            <div class="toggle-row"><span>Maintenance reminders</span><label class="switch"><input type="checkbox" checked><span class="track"></span></label></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Add / edit cart</div>
+            <div class="field"><label>Cart name</label><input type="text" value="FK-014" placeholder="Cart ID"></div>
+            <div class="field-row">
+              <div class="field"><label>Solar panel rating (W)</label><input type="number" value="340"></div>
+              <div class="field"><label>Battery capacity (Ah)</label><input type="number" value="60"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">User management</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Name</th><th>Role</th><th>Access</th></tr></thead>
+                <tbody>
+                  <tr><td>Vendor Demo</td><td>Owner</td><td>Full</td></tr>
+                  <tr><td>Support Team</td><td>Technician</td><td>Monitoring only</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Language</div>
+            <div class="field">
+              <label>Dashboard language</label>
+              <select>
+                <option>English</option>
+                <option>தமிழ் (Tamil)</option>
+                <option>हिन्दी (Hindi)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
+            <button type="submit" class="btn btn-primary btn-block">Save settings</button>
+            <p id="settings-note" class="sub" style="margin:0;"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- ========== CONTACT & SUPPORT ========== -->
+      <section id="support" class="view">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">Help center</div>
+            <p class="sub">Browse setup guides, troubleshooting steps, and cart maintenance tips.</p>
+            <button class="btn btn-ghost btn-sm">Open help center</button>
+
+            <div class="card-title" style="margin-top:22px;">FAQ</div>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-q">How long does the battery last on a cloudy day?<span class="chevron">⌄</span></button>
+                <div class="accordion-a"><p>A fully charged battery keeps the cooling unit running for 6–8 hours even without further solar input.</p></div>
+              </div>
+              <div class="accordion-item">
+                <button class="accordion-q">What do I do if the cooling unit shows a warning?<span class="chevron">⌄</span></button>
+                <div class="accordion-a"><p>Check the compartment door seal first, then reduce the load by removing any warm items before restocking.</p></div>
+              </div>
+              <div class="accordion-item">
+                <button class="accordion-q">How is the freshness index calculated?<span class="chevron">⌄</span></button>
+                <div class="accordion-a"><p>It combines cart temperature, humidity history, and item type to estimate remaining shelf life.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Feedback form</div>
+            <form id="feedback-form">
+              <div class="field"><label>Your feedback</label><textarea rows="4" placeholder="Tell us what's working or what could be better"></textarea></div>
+              <button type="submit" class="btn btn-primary">Send feedback</button>
+              <p id="feedback-note" class="sub" style="margin-top:10px;"></p>
+            </form>
+
+            <div class="card-title" style="margin-top:22px;">Technical support</div>
+            <p class="sub">support@fresh-keep.example · Mon–Sat, 8am–8pm</p>
+
+            <div class="card-title" style="margin-top:18px;">Emergency contact</div>
+            <button class="btn btn-solar btn-block">📞 Call emergency support</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
